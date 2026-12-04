@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day by Day — Habit tracker</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="config.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="./"><span class="brand-mark">✓</span> day by day<span class="brand-dot">.</span></a><span id="account" class="account"></span><button id="logout" class="secondary" hidden>Sign out</button></header>
+<main>
+<section id="auth-view" class="auth-layout">
+<div class="intro"><span class="eyebrow">A LITTLE BETTER EVERY DAY</span><h1>Small actions.<br>Big changes<span class="brand-dot">.</span></h1><p>Build habits that matter. Keep track of your daily commitments, see your progress, and make consistency your superpower.</p><div class="intro-art" aria-hidden="true"><div class="art-label">YOUR DAILY RITUAL</div><div class="art-row"><span>Read</span><b>✓</b></div><div class="art-row"><span>Move</span><b>✓</b></div><div class="art-row"><span>Reflect</span><b>✓</b></div><div class="art-caption">Progress, not perfection.</div></div></div>
+<div class="panel auth-card"><span class="eyebrow">YOUR SPACE</span><h2 id="auth-heading">Welcome back</h2><p id="auth-subtitle" class="muted">Sign in to keep your habits in sync.</p><div class="tabs"><button id="login-tab" class="active" type="button">Sign in</button><button id="register-tab" type="button">Create account</button></div><form id="auth-form"><label for="email">Email address</label><input id="email" type="email" placeholder="you@example.com" autocomplete="email" required><label for="password">Password</label><input id="password" type="password" placeholder="At least 8 characters" autocomplete="current-password" required minlength="8"><button id="auth-submit" class="primary wide">Sign in</button></form><p id="auth-message" class="message" role="status" aria-live="polite"></p><div class="or">or explore first</div><button id="demo" class="secondary wide">Try local demo</button><p class="tiny muted">Demo data stays in this browser. No account is created.</p></div>
+</section>
+<section id="dashboard" hidden>
+<div class="dash-heading"><div><span class="eyebrow">YOUR DAILY PRACTICE</span><h1>Make today count<span class="brand-dot">.</span></h1><p id="today-label" class="muted"></p></div><button id="add-open" class="primary">＋ Add habit</button></div>
+<div id="demo-banner" class="notice" hidden>You're in local demo mode. Your changes are saved in this browser only.</div>
+<div class="stats"><article class="panel stat"><span class="stat-label">Today's progress</span><div class="stat-main"><strong id="percent">0%</strong><span id="fraction" class="muted"></span></div><div class="progress"><div id="progress-fill"></div></div></article><article class="panel stat"><span class="stat-label">Best current streak</span><div class="stat-main"><strong id="streak">0</strong><span class="muted">days</span></div><span class="tiny muted">Keep showing up.</span></article><article class="panel stat"><span class="stat-label">Last 7 days</span><div class="stat-main"><strong id="week-total">0</strong><span class="muted">check-ins</span></div><span class="tiny muted">Every small win matters.</span></article></div>
+<div class="dash-grid"><article class="panel habit-panel"><div class="section-heading"><div><h2>Daily habits</h2><p class="muted tiny">Select a date, then mark your habits.</p></div><span id="selected-label" class="date-pill"></span></div><div id="week" class="week" aria-label="Select a day"></div><div id="habit-list" class="habit-list"></div></article><article class="panel weekly-panel"><h2>Weekly activity</h2><p class="muted tiny">Completed habits · last 7 days</p><div id="chart" class="chart" aria-label="Weekly activity chart"></div><div class="chart-note"><span class="dot"></span> Completed check-ins</div><div class="quote"><span>THE DAILY REMINDER</span><p>Consistency is built one day at a time.</p></div></article></div>
+<p id="dash-message" class="message" role="status" aria-live="polite"></p>
+</section>
+</main>
+<footer>DAY BY DAY <span>•</span> A personal habit tracker</footer>
+<dialog id="habit-dialog"><form id="habit-form"><div class="section-heading"><h2>Add a habit</h2><button type="button" class="icon-button" id="close-dialog" aria-label="Close">×</button></div><p class="muted">Give your new daily practice a name.</p><label for="habit-name">Habit name</label><input id="habit-name" maxlength="80" placeholder="e.g. Read 10 pages" required><label for="habit-icon">Category</label><select id="habit-icon"><option value="🌱">🌱 Personal growth</option><option value="🧘">🧘 Mindfulness</option><option value="♟️">♟️ Chess</option><option value="💪">💪 Exercise</option><option value="📖">📖 Reading</option><option value="🎓">🎓 Learning</option><option value="✍️">✍️ Journaling</option><option value="💧">💧 Health</option><option value="🌙">🌙 Sleep</option></select><button class="primary wide">Create habit</button></form></dialog>
+</body></html>
